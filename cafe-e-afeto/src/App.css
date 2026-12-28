@@ -185,3 +185,40 @@ button:hover {
     padding: 22px;
   }
 }
+
+.field-error {
+  color: #b42318;
+  font-size: 12px;
+}
+
+.checkout input:not([type="radio"]) {
+  width: 100%;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #eee5d8;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.payment-option input {
+  accent-color: #493124;
+}
+
+.success-message {
+  padding: 14px;
+  background: #e7f3e9;
+  color: #216333;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
