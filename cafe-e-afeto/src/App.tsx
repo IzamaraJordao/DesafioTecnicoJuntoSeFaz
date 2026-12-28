@@ -1,122 +1,97 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useState } from "react";
+import { Coffee, ShoppingBag, ArrowRight, ShieldCheck } from "lucide-react";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [checkout, setCheckout] = useState(false);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main>
+      <header className="header">
+        <div className="brand">
+          <Coffee size={28} />
+          <span>Café & Afeto</span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+
+        <span className="header-label">CAFÉS ESPECIAIS</span>
+        <ShoppingBag size={22} />
+      </header>
+
+      {!checkout ? (
+        <section className="hero">
+          <div className="hero-content">
+            <span className="eyebrow">UM CAFÉ, UMA EXPERIÊNCIA</span>
+
+            <h1>
+              Seu momento especial começa com um bom café.
+            </h1>
+
+            <p>
+              Descubra cafés selecionados, aromas marcantes
+              e sabores que transformam pequenos momentos.
+            </p>
+
+            <button onClick={() => setCheckout(true)}>
+              Comprar agora <ArrowRight size={18} />
+            </button>
+
+            <div className="security">
+              <ShieldCheck size={18} />
+              Ambiente de compra demonstrativo
+            </div>
+          </div>
+
+          <div className="product">
+            <div className="coffee-image">☕</div>
+            <span className="product-tag">MAIS VENDIDO</span>
+            <h2>Café Especial Premium</h2>
+            <p>Grãos selecionados · 250g</p>
+            <strong>R$ 39,90</strong>
+          </div>
+        </section>
+      ) : (
+        <section className="checkout">
+          <button
+            className="back-button"
+            onClick={() => setCheckout(false)}
+          >
+            ← Voltar à loja
+          </button>
+
+          <h1>Finalizar pedido</h1>
+          <p>Preencha seus dados para continuar.</p>
+
+          <form onSubmit={(event) => event.preventDefault()}>
+            <label>Nome completo</label>
+            <input required placeholder="Seu nome" />
+
+            <label>E-mail</label>
+            <input
+              required
+              type="email"
+              placeholder="seu@email.com"
+            />
+
+            <div className="order">
+              <span>Café Especial Premium</span>
+              <strong>R$ 39,90</strong>
+            </div>
+
+            <button type="submit">
+              Continuar para pagamento
+              <ArrowRight size={18} />
+            </button>
+          </form>
+
+          <p className="security">
+            <ShieldCheck size={18} />
+            Pagamento em ambiente de testes
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        </section>
+      )}
+    </main>
+  );
 }
 
-export default App
+export default App;
