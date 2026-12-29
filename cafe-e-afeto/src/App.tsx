@@ -1,190 +1,82 @@
-
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  Coffee,
-  ShoppingBag,
-  ArrowRight,
-  ShieldCheck,
-} from "lucide-react";
 
-import {
-  checkoutSchema,
-  type CheckoutFormData,
-} from "./schemas/checkoutSchema";
-
+import { Checkout } from "./pages/Checkout";
+import { Home } from "./pages/Home";
+import { Header } from "./components/Header";
+import { products, type CartItem, type Product } from "./data/product";
 import "./App.css";
 
 function App() {
-  const [checkout, setCheckout] = useState(false);
-  const [feedback, setFeedback] = useState("");
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<CheckoutFormData>({
-    resolver: zodResolver(checkoutSchema),
-    defaultValues: {
-      paymentMethod: "pix",
-    },
-  });
+  const addToCart = (product: Product) => {
+    setCartItems((currentItems) => {
+      const existingItem = currentItems.find(
+        (item) => item.product.id === product.id,
+      );
 
-  const onSubmit = async (data: CheckoutFormData) => {
-    setFeedback("");
+      if (!existingItem) {
+        return [...currentItems, { product, quantity: 1 }];
+      }
 
-    // Por enquanto, somente validamos os dados.
-    // Nenhum pagamento real é enviado nesta etapa.
-    console.log("Dados validados:", data);
+      return currentItems.map((item) =>
+        item.product.id === product.id
+          ? { ...item, quantity: Math.min(10, item.quantity + 1) }
+          : item,
+      );
+    });
+  };
 
-    setFeedback(
-      "Dados validados! O próximo passo será configurar o fluxo de pagamento."
+  const updateCartQuantity = (productId: string, quantity: number) => {
+    setCartItems((currentItems) =>
+      currentItems.map((item) =>
+        item.product.id === productId
+          ? { ...item, quantity: Math.min(10, Math.max(1, quantity)) }
+          : item,
+      ),
     );
   };
 
+  const removeFromCart = (productId: string) => {
+    const remainingItems = cartItems.filter(
+      (item) => item.product.id !== productId,
+    );
+    setCartItems(remainingItems);
+    if (remainingItems.length === 0) setIsCheckoutOpen(false);
+  };
+
   return (
-    <main>
-      <header className="header">
-        <div className="brand">
-          <Coffee size={28} />
-          <span>Café & Afeto</span>
-        </div>
+    <div className="app-shell">
+      <Header
+        isCheckoutOpen={isCheckoutOpen}
+        cartCount={cartCount}
+        onToggleCheckout={() => setIsCheckoutOpen((isOpen) => !isOpen)}
+        onGoHome={() => setIsCheckoutOpen(false)}
+      />
 
-        <span className="header-label">
-          CAFÉS ESPECIAIS
-        </span>
-
-        <ShoppingBag size={22} />
-      </header>
-
-      {!checkout ? (
-        <section className="hero">
-          <div className="hero-content">
-            <span className="eyebrow">
-              UM CAFÉ, UMA EXPERIÊNCIA
-            </span>
-
-            <h1>
-              Seu momento especial começa com um bom café.
-            </h1>
-
-            <p>
-              Descubra cafés selecionados, aromas marcantes
-              e sabores que transformam pequenos momentos.
-            </p>
-
-            <button onClick={() => setCheckout(true)}>
-              Comprar agora <ArrowRight size={18} />
-            </button>
-          </div>
-
-          <div className="product">
-            <div className="coffee-image">☕</div>
-
-            <span className="product-tag">
-              MAIS VENDIDO
-            </span>
-
-            <h2>Café Especial Premium</h2>
-            <p>Grãos selecionados · 250g</p>
-            <strong>R$ 39,90</strong>
-          </div>
-        </section>
+      {isCheckoutOpen ? (
+        <Checkout
+          items={cartItems}
+          onUpdateQuantity={updateCartQuantity}
+          onRemoveItem={removeFromCart}
+          onBack={() => setIsCheckoutOpen(false)}
+        />
       ) : (
-        <section className="checkout">
-          <button
-            className="back-button"
-            onClick={() => setCheckout(false)}
-          >
-            ← Voltar à loja
-          </button>
-
-          <h1>Finalizar pedido</h1>
-          <p>Informe seus dados para continuar.</p>
-
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <label htmlFor="name">Nome completo</label>
-            <input
-              id="name"
-              {...register("name")}
-              placeholder="Seu nome completo"
-              aria-invalid={!!errors.name}
-            />
-
-            {errors.name && (
-              <span className="field-error">
-                {errors.name.message}
-              </span>
-            )}
-
-            <label htmlFor="email">E-mail</label>
-            <input
-              id="email"
-              type="email"
-              {...register("email")}
-              placeholder="seu@email.com"
-              aria-invalid={!!errors.email}
-            />
-
-            {errors.email && (
-              <span className="field-error">
-                {errors.email.message}
-              </span>
-            )}
-
-            <label>Forma de pagamento</label>
-
-            <label className="payment-option">
-              <input
-                type="radio"
-                value="pix"
-                {...register("paymentMethod")}
-              />
-              Pix
-            </label>
-
-            <label className="payment-option">
-              <input
-                type="radio"
-                value="credit_card"
-                {...register("paymentMethod")}
-              />
-              Cartão de crédito
-            </label>
-
-            {errors.paymentMethod && (
-              <span className="field-error">
-                {errors.paymentMethod.message}
-              </span>
-            )}
-
-            <div className="order">
-              <span>Café Especial Premium</span>
-              <strong>R$ 39,90</strong>
-            </div>
-
-            <button type="submit" disabled={isSubmitting}>
-              {isSubmitting
-                ? "Validando..."
-                : "Continuar para pagamento"}
-              <ArrowRight size={18} />
-            </button>
-
-            {feedback && (
-              <p className="success-message" role="status">
-                {feedback}
-              </p>
-            )}
-          </form>
-
-          <p className="security">
-            <ShieldCheck size={18} />
-            Ambiente demonstrativo. Nenhum pagamento foi realizado.
-          </p>
-        </section>
+        <Home
+          products={products}
+          cartItems={cartItems}
+          onPurchase={addToCart}
+          onUpdateQuantity={updateCartQuantity}
+        />
       )}
-    </main>
+
+      <footer className="site-footer">
+        <strong>Café &amp; Afeto</strong>
+        <span>Nenhum pagamento real é realizado.</span>
+      </footer>
+    </div>
   );
 }
 
