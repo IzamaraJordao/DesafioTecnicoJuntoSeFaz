@@ -38,7 +38,6 @@ describe("payment mock", () => {
       method: "pix",
       environment: "demo",
       simulated: true,
-      resource: "pix",
     });
     expect(result.id).toMatch(/^DEMO-\d+$/);
     expect(result.pixCode).toContain("NON-PAYABLE");
@@ -57,7 +56,6 @@ describe("payment mock", () => {
       method: "credit_card",
       environment: "demo",
       simulated: true,
-      resource: "payments",
     });
     expect(result.pixCode).toBeUndefined();
   });
@@ -90,15 +88,16 @@ describe("payment mock", () => {
 
     const resultPromise = completeDemoPayment("DEMO-123", "pix");
     await finishDelay(500);
+    const result = await resultPromise;
 
-    await expect(resultPromise).resolves.toMatchObject({
+    expect(result).toMatchObject({
       id: "DEMO-123",
       status: "completed",
       method: "pix",
       environment: "demo",
       simulated: true,
-      resource: "pix",
     });
+    expect(result.message).toContain("Nenhum pagamento foi autorizado ou realizado.");
   });
 
   it("returns a cancelled demo state", async () => {
@@ -113,7 +112,6 @@ describe("payment mock", () => {
       method: "credit_card",
       environment: "demo",
       simulated: true,
-      resource: "payments",
     });
   });
 
@@ -129,7 +127,6 @@ describe("payment mock", () => {
       method: "pix",
       environment: "demo",
       simulated: true,
-      resource: "pix",
     });
   });
 });

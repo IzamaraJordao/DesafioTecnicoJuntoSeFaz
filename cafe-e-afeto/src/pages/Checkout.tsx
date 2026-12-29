@@ -9,9 +9,7 @@ import {
   cancelDemoPayment,
   completeDemoPayment,
   createDemoPayment,
-  createStagingPayment,
   simulateDemoFailure,
-  updateStagingPayment,
 } from "../services/payment/paymentService";
 import type { PaymentResult } from "../services/payment/payment.types";
 
@@ -24,7 +22,7 @@ interface CheckoutProps {
 
 const resultTitle: Record<PaymentResult["status"], string> = {
   pending: "Solicitação iniciada",
-  completed: "Demonstração concluída",
+  completed: "Sucesso demonstrativo",
   cancelled: "Solicitação cancelada",
   failed: "Não foi possível concluir a solicitação",
 };
@@ -74,9 +72,7 @@ export function Checkout({
         customerName: data.name,
         customerEmail: data.email,
       };
-      const result = import.meta.env.DEV
-        ? await createStagingPayment(request)
-        : await createDemoPayment(request);
+      const result = await createDemoPayment(request);
       setPaymentResult(result);
     } catch (error) {
       setFeedback(
@@ -87,15 +83,14 @@ export function Checkout({
     }
   };
 
-  const updatePaymentState = async (action: "approve" | "cancel" | "decline") => {
+  const updatePaymentState = async (action: "success" | "cancel" | "fail") => {
     if (!paymentResult || isUpdatingResult) return;
 
     setIsUpdatingResult(true);
     setFeedback("");
     try {
-      const result = import.meta.env.DEV
-        ? await updateStagingPayment(paymentResult, action)
-        : action === "approve"
+      const result =
+        action === "success"
           ? await completeDemoPayment(paymentResult.id, paymentResult.method)
           : action === "cancel"
             ? await cancelDemoPayment(paymentResult.id, paymentResult.method)
@@ -116,6 +111,9 @@ export function Checkout({
       <div className="checkout-heading">
         <p className="eyebrow">SEU CAFÉ, QUASE A CAMINHO</p>
         <h1>Finalizar pedido</h1>
+        <p className="payment-test-note">
+          Demonstração local: nenhum pagamento real será autorizado ou cobrado.
+        </p>
       </div>
 
       <div className="checkout-layout">
@@ -171,7 +169,7 @@ export function Checkout({
                 <input type="radio" value="pix" {...register("paymentMethod")} />
                 <span>
                   <strong>Pix</strong>
-                  <small>Pagamento instantâneo</small>
+                  <small>Simulação de pagamento instantâneo</small>
                 </span>
               </label>
               <label className="payment-option">
@@ -182,7 +180,7 @@ export function Checkout({
                 />
                 <span>
                   <strong>Cartão</strong>
-                  <small>Teste de método no sandbox</small>
+                  <small>Simulação de método</small>
                 </span>
               </label>
               {errors.paymentMethod && (
@@ -192,8 +190,8 @@ export function Checkout({
 
             {selectedMethod === "credit_card" && (
               <p className="payment-test-note">
-                O sandbox documenta somente a criação por método. Nenhum dado de cartão
-                será solicitado ou enviado.
+                Este fluxo é demonstrativo. Nenhum dado de cartão será solicitado ou
+                enviado.
               </p>
             )}
 
@@ -231,7 +229,7 @@ export function Checkout({
                 paymentResult.method === "pix" &&
                 paymentResult.pixCode && (
                   <div className="pix-code-panel">
-                    <span>Código Pix do sandbox · simulado e não pagável</span>
+                    <span>Código Pix demonstrativo · simulado e não pagável</span>
                     <code>{paymentResult.pixCode}</code>
                   </div>
                 )}
@@ -240,23 +238,23 @@ export function Checkout({
                   <button
                     type="button"
                     disabled={isUpdatingResult}
-                    onClick={() => updatePaymentState("approve")}
+                    onClick={() => updatePaymentState("success")}
                   >
-                    {isUpdatingResult ? "Atualizando..." : "Simular aprovação"}
+                    {isUpdatingResult ? "Atualizando..." : "Exibir sucesso simulado"}
                   </button>
                   <button
                     type="button"
                     disabled={isUpdatingResult}
                     onClick={() => updatePaymentState("cancel")}
                   >
-                    {isUpdatingResult ? "Atualizando..." : "Cancelar"}
+                    {isUpdatingResult ? "Atualizando..." : "Simular cancelamento"}
                   </button>
                   <button
                     type="button"
                     disabled={isUpdatingResult}
-                    onClick={() => updatePaymentState("decline")}
+                    onClick={() => updatePaymentState("fail")}
                   >
-                    {isUpdatingResult ? "Atualizando..." : "Simular recusa"}
+                    {isUpdatingResult ? "Atualizando..." : "Exibir falha simulada"}
                   </button>
                 </div>
               )}

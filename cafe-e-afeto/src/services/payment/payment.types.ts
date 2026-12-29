@@ -1,7 +1,7 @@
 export type PaymentMethod = "pix" | "credit_card";
 
 export type PaymentStatus = "pending" | "completed" | "cancelled" | "failed";
-export type PaymentEnvironment = "demo" | "staging";
+export type PaymentEnvironment = "demo";
 
 export interface PaymentRequest {
   amount: number;
@@ -18,5 +18,4 @@ export interface PaymentResult {
   simulated: true;
   message: string;
   pixCode?: string;
-  resource: "pix" | "payments";
 }
