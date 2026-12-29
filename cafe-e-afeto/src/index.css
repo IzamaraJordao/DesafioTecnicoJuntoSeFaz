@@ -1,17 +1,53 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-* {
-  box-sizing: border-box;
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #25362f;
+  background: #edf1e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --paper: #edf1e9;
+  --surface: #fbfcf8;
+  --ink: #25362f;
+  --muted: #68746d;
+  --line: #d4ddd2;
+  --forest: #244c3e;
+  --forest-dark: #1d3b31;
+  --lime: #d6ed75;
+  --coral: #d96d54;
+  --coral-pale: #fae9e3;
 }
+
+* { box-sizing: border-box; }
+
+html { min-width: 320px; scroll-behavior: smooth; }
 
 body {
+  min-width: 320px;
+  min-height: 100vh;
   margin: 0;
-  font-family: 'DM Sans', sans-serif;
-  background: #f8f5ef;
-  color: #35271f;
+  background-color: var(--paper);
+  background-image: radial-gradient(#cbd5c7 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
 }
 
-button, input {
-  font: inherit;
+button, input { font: inherit; }
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+::selection { color: var(--ink); background: var(--lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
