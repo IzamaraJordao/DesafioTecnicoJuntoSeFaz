@@ -4,6 +4,7 @@ import cafe03 from "../assets/cafe03.jpg";
 import cafe04 from "../assets/cafe04.jpg";
 import cafe05 from "../assets/cafe05.jpg";
 import cafe06 from "../assets/cafe06.jpg";
+import cafe07 from "../assets/cafe07.jpg";
 import cafe08 from "../assets/cafe08.jpg";
 import cafe09 from "../assets/cafe09.jpg";
 import cafe10 from "../assets/cafe10.jpg";
@@ -155,8 +156,8 @@ export const products: Product[] = [
       "Cultivo orgânico e torra cuidadosa em uma xícara doce e macia.",
     weight: "250 g",
     price: 45.9,
-    imageUrl: cafe01,
-    imageAlt: "Café artesanal acompanhado de grãos selecionados",
+    imageUrl: cafe07,
+    imageAlt: "Pacote de café orgânico acompanhado de grãos selecionados",
     origin: "Mantiqueira de Minas",
     tastingNotes: "Maçã · mel",
   },

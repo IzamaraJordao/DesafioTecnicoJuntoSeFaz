@@ -32,7 +32,7 @@ export function Header({
         aria-label={
           isCheckoutOpen
             ? "Voltar à loja"
-            : `Abrir sacola com ${cartCount} itens`
+            : `Abrir sacola com ${cartCount} ${cartCount === 1 ? "item" : "itens"}`
         }
       >
         <ShoppingBag size={17} aria-hidden="true" />

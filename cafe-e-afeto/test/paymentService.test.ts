@@ -1,11 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-  cancelDemoPayment,
-  completeDemoPayment,
-  createDemoPayment,
-  simulateDemoFailure,
-} from "../src/services/payment/paymentService";
+import { createDemoPayment } from "../src/services/payment/paymentService";
 import type { PaymentRequest } from "../src/services/payment/payment.types";
 
 const pixRequest: PaymentRequest = {
@@ -83,50 +78,4 @@ describe("payment mock", () => {
     await rejection;
   });
 
-  it("returns a completed demo state", async () => {
-    vi.useFakeTimers();
-
-    const resultPromise = completeDemoPayment("DEMO-123", "pix");
-    await finishDelay(500);
-    const result = await resultPromise;
-
-    expect(result).toMatchObject({
-      id: "DEMO-123",
-      status: "completed",
-      method: "pix",
-      environment: "demo",
-      simulated: true,
-    });
-    expect(result.message).toContain("Nenhum pagamento foi autorizado ou realizado.");
-  });
-
-  it("returns a cancelled demo state", async () => {
-    vi.useFakeTimers();
-
-    const resultPromise = cancelDemoPayment("DEMO-123", "credit_card");
-    await finishDelay(500);
-
-    await expect(resultPromise).resolves.toMatchObject({
-      id: "DEMO-123",
-      status: "cancelled",
-      method: "credit_card",
-      environment: "demo",
-      simulated: true,
-    });
-  });
-
-  it("returns a failed demo state", async () => {
-    vi.useFakeTimers();
-
-    const resultPromise = simulateDemoFailure("DEMO-123", "pix");
-    await finishDelay(500);
-
-    await expect(resultPromise).resolves.toMatchObject({
-      id: "DEMO-123",
-      status: "failed",
-      method: "pix",
-      environment: "demo",
-      simulated: true,
-    });
-  });
 });

@@ -69,7 +69,7 @@ export function ProductCard({
             </div>
           ) : (
             <button className="primary-button" type="button" onClick={onPurchase}>
-              Adicionar à sacola <ArrowRight size={16} aria-hidden="true" />
+              Adicionar {product.name} à sacola <ArrowRight size={16} aria-hidden="true" />
             </button>
           )}
         </div>

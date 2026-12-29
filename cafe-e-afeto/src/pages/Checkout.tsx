@@ -6,10 +6,7 @@ import { ArrowRight, Minus, Plus, Trash2 } from "lucide-react";
 import { formatCurrency, type CartItem } from "../data/product";
 import { checkoutSchema, type CheckoutFormData } from "../schemas/checkoutSchema";
 import {
-  cancelDemoPayment,
-  completeDemoPayment,
   createDemoPayment,
-  simulateDemoFailure,
 } from "../services/payment/paymentService";
 import type { PaymentResult } from "../services/payment/payment.types";
 
@@ -21,10 +18,7 @@ interface CheckoutProps {
 }
 
 const resultTitle: Record<PaymentResult["status"], string> = {
-  pending: "Solicitação iniciada",
-  completed: "Sucesso demonstrativo",
-  cancelled: "Solicitação cancelada",
-  failed: "Não foi possível concluir a solicitação",
+  pending: "Pagamento iniciado",
 };
 
 const methodLabel = {
@@ -40,7 +34,6 @@ export function Checkout({
 }: CheckoutProps) {
   const [feedback, setFeedback] = useState("");
   const [paymentResult, setPaymentResult] = useState<PaymentResult | null>(null);
-  const [isUpdatingResult, setIsUpdatingResult] = useState(false);
 
   const {
     register,
@@ -80,26 +73,6 @@ export function Checkout({
           ? error.message
           : "Não foi possível iniciar a demonstração. Tente novamente.",
       );
-    }
-  };
-
-  const updatePaymentState = async (action: "success" | "cancel" | "fail") => {
-    if (!paymentResult || isUpdatingResult) return;
-
-    setIsUpdatingResult(true);
-    setFeedback("");
-    try {
-      const result =
-        action === "success"
-          ? await completeDemoPayment(paymentResult.id, paymentResult.method)
-          : action === "cancel"
-            ? await cancelDemoPayment(paymentResult.id, paymentResult.method)
-            : await simulateDemoFailure(paymentResult.id, paymentResult.method);
-      setPaymentResult(result);
-    } catch {
-      setFeedback("Não foi possível atualizar a demonstração. Tente novamente.");
-    } finally {
-      setIsUpdatingResult(false);
     }
   };
 
@@ -233,38 +206,13 @@ export function Checkout({
                     <code>{paymentResult.pixCode}</code>
                   </div>
                 )}
-              {paymentResult.status === "pending" && (
-                <div className="payment-actions">
-                  <button
-                    type="button"
-                    disabled={isUpdatingResult}
-                    onClick={() => updatePaymentState("success")}
-                  >
-                    {isUpdatingResult ? "Atualizando..." : "Exibir sucesso simulado"}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isUpdatingResult}
-                    onClick={() => updatePaymentState("cancel")}
-                  >
-                    {isUpdatingResult ? "Atualizando..." : "Simular cancelamento"}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isUpdatingResult}
-                    onClick={() => updatePaymentState("fail")}
-                  >
-                    {isUpdatingResult ? "Atualizando..." : "Exibir falha simulada"}
-                  </button>
-                </div>
-              )}
             </section>
           )}
         </section>
 
         <aside className="order-summary" aria-labelledby="order-summary-title">
           <p className="summary-topline">
-            RESUMO · {String(itemCount).padStart(2, "0")} ITENS
+            RESUMO · {String(itemCount).padStart(2, "0")} {itemCount === 1 ? "ITEM" : "ITENS"}
           </p>
           <h2 id="order-summary-title">Seu pedido</h2>
           {items.map(({ product, quantity }) => (
