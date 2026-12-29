@@ -1,58 +1,99 @@
-# Café & Afeto
+# Café & Afeto ☕
 
-Loja demonstrativa de cafés especiais criada para o desafio técnico de Front-end Júnior. O catálogo oferece 12 cafés em páginas de seis itens, seleção de produtos e checkout responsivo.
+Loja demonstrativa de cafés especiais criada para o desafio técnico de Front-end Júnior. A aplicação inclui catálogo paginado, sacola com controle de quantidades e checkout responsivo com opções de Pix e cartão.
 
-## Tecnologias e organização
+## Tecnologias
 
-- React, TypeScript e Vite
-- React Hook Form e Zod para formulário e validação
-- Lucide React para ícones
-- `src/data/product.ts`: catálogo, preços e detalhes dos cafés
-- `src/components`: cabeçalho e cartão de produto
-- `src/pages`: telas da loja e do checkout
-- `src/services/payment`: integração de staging local e fallback demonstrativo
+- React e TypeScript
+- Vite
+- React Hook Form e Zod
+- Lucide React
+- CSS
+- Vitest
 
-## Executar localmente
+## Funcionalidades
+
+- Catálogo com 12 cafés e paginação de seis produtos por página.
+- Adição de produtos à sacola, alteração de quantidades e remoção de itens.
+- Cálculo do total do pedido.
+- Formulário de checkout com validação de nome e e-mail.
+- Seleção de Pix ou cartão.
+- Estados demonstrativos de pendência, conclusão, cancelamento e falha.
+- Layout responsivo para desktop e dispositivos móveis.
+
+## Estrutura
+
+```text
+src/
+├── assets/                     # Imagens dos produtos e da página inicial
+├── components/                 # Cabeçalho e cartões de produto
+├── data/                       # Catálogo e tipos dos produtos
+├── pages/                      # Loja e checkout
+├── schemas/                    # Validação do checkout
+├── services/payment/           # Tipos e operações do mock de pagamento
+├── App.tsx                     # Estado da sacola e composição das telas
+└── App.css                     # Estilos da aplicação
+test/                           # Testes unitários do serviço de pagamento
+```
+
+`App` mantém o estado da sacola e alterna entre loja e checkout. `Home` organiza catálogo e paginação; `ProductCard` apresenta cada item e suas ações. `Checkout` cuida do formulário, resumo e feedbacks, usando o schema Zod com React Hook Form. `paymentService` concentra a simulação local dos estados de pagamento.
+
+## Como executar
 
 Requisitos: Node.js e npm.
 
 ```bash
-cd cafe-e-afeto
-npm.cmd install
+npm install
+npm run dev
 ```
 
-Para testar as respostas da API em staging, crie `.env` a partir de `.env.example` e preencha `JUNTOSSEFAZ_TOKEN` com seu Bearer token. Não compartilhe nem versione o `.env`.
+Para validar o projeto:
 
 ```bash
-npm.cmd run dev
+npm test
+npm run lint
+npm run build
 ```
 
-O proxy `/__juntossefaz` existe somente no servidor Vite de desenvolvimento. Ele adiciona o Bearer token às chamadas para a API e não envia a credencial ao navegador. Build e preview não incluem esse proxy; nesses modos, o checkout usa o mock local.
+## Pagamento demonstrativo
 
-## Fluxo de pagamento
+O checkout usa exclusivamente um mock local para Pix e cartão. Não faz chamadas de rede, não precisa de token ou arquivo `.env`, e funciona da mesma forma em desenvolvimento, build e preview.
 
-1. Adicione produtos à sacola, ajuste quantidades e informe nome e e-mail.
-2. Escolha Pix ou cartão. Durante `npm run dev`, o app chama a API de staging; no Pix usa `POST /pix`, e no cartão usa `POST /payments` com `method: "credit_card"`.
-3. A API documenta `POST /pix` e um recurso genérico `POST /payments`. O contrato de pagamento por cartão não detalha payload próprio; por isso, o app envia apenas valor, moeda, referência e método. Não coleta nem envia número, validade ou CVV.
-4. A resposta Pix de staging inclui um `pix_code` simulado e não pagável. A tela mostra o código textual sem encaminhá-lo a outro serviço.
-5. As ações de aprovação, cancelamento e recusa acionam os endpoints simulados da API. A interface identifica esses resultados como sandbox, sem cobrança real.
+O mock cria uma referência local e apresenta estados pendente, sucesso, cancelamento e falha para demonstrar a interface. A ação de sucesso é somente uma mudança de estado visual: não autoriza, captura nem confirma pagamento. O código Pix gerado é fictício e não pagável. O formulário não solicita nem envia número do cartão, validade ou CVV.
 
-A documentação oficial está em [Juntos Se Faz Gateway API](https://www.juntosefaz.com.br/gateway/docs). O proxy de desenvolvimento serve apenas para este teste local: não é um backend de produção e não deve ser implantado. A avaliação não recebe credenciais; o `.env` é ignorado pelo Git.
+### Referência à documentação da API
 
-## Scripts
+A [documentação oficial da Juntos Se Faz Gateway API](https://www.juntosefaz.com.br/gateway/docs) foi consultada para entender os recursos de pagamento. Ela descreve a criação de Pix por `POST /pix` e o recurso genérico por `POST /payments`. Uma resposta Pix observada durante a avaliação externa da API continha `id`, `status`, `environment`, `simulated` e `pix_code`; o código retornado era simulado e não pagável.
 
-```bash
-npm.cmd run build
-npm.cmd run lint
-npm.cmd test
-```
+A API requer autenticação Bearer, e chamadas diretas do navegador encontraram uma limitação de CORS no ambiente testado. Como o escopo deste projeto é front-end e não inclui backend, proxy ou exposição de credenciais, esses endpoints não são chamados pela aplicação. O mock mantém a demonstração local sem representar uma transação real.
 
-## Testes automatizados
+Os testes automatizados em `test/paymentService.test.ts` cobrem criação demonstrativa para Pix e cartão, validações e estados de sucesso, cancelamento e falha. Um dos testes verifica que a criação do pedido não faz chamadas de rede.
 
-A suíte Vitest em `test/` cobre o mock de pagamento: criação pendente para Pix e cartão, código Pix marcado como não pagável, validação do valor e dos dados do cliente, e estados simulados de sucesso, cancelamento e falha. Também verifica que a criação pelo mock não faz chamadas de rede. Os timers são controlados para manter os testes rápidos e determinísticos.
+## Configuração adicional
 
-Não há testes de componente ou de integração visual configurados. Não use dados reais de pagamento.
+O projeto não exige variáveis de ambiente. O arquivo `.env.example` registra essa condição; não é necessário copiá-lo para executar a aplicação.
+
+- **Banco de dados:** não se aplica; o projeto não possui backend nem persistência.
+- **Swagger UI:** não se aplica; não há API própria para documentar ou testar.
+- **API hospedada:** não existe; o checkout usa apenas o mock local.
+
+## Limites do escopo
+
+Este projeto é uma aplicação front-end de demonstração. Não possui backend, banco de dados, interface Swagger ou API hospedada pelo projeto.
 
 ## Uso de inteligência artificial
 
-GitHub Copilot foi usado como apoio para interpretar requisitos, estruturar componentes, organizar os dados, implementar validação, criar testes unitários para o mock e redigir esta documentação. O código foi revisado por inspeção e validado com build, lint e a suíte Vitest. O candidato deve compreender e conseguir explicar o código e os limites da integração.
+GitHub Copilot e ChatGPT foram usados como apoio em etapas específicas:
+
+- Interpretação dos requisitos e organização das responsabilidades de páginas, componentes, schema e serviço.
+- Apoio na implementação da validação do checkout e na estrutura dos tipos e do mock de pagamento.
+- Criação e revisão dos testes unitários do mock, incluindo os estados de Pix, cartão, sucesso, cancelamento e falha.
+- Revisão e redação da documentação do projeto e das limitações da integração.
+
+As alterações foram revisadas comparando o comportamento descrito com o código e os requisitos. Nesta revisão, `npm test` passou com 8 testes, e `npm run lint` e `npm run build` também passaram. O projeto não tem testes automatizados de componentes ou de interface.
+
+---
+
+Desenvolvido para o desafio técnico de Front-end Júnior.
+
+**Café & Afeto — Um café especial em cada detalhe.** ☕
