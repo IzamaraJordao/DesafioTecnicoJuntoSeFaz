@@ -49,7 +49,7 @@ npm.cmd test
 
 ## Testes automatizados
 
-A suíte Vitest cobre o mock de pagamento: criação pendente para Pix e cartão, código Pix marcado como não pagável, validação do valor e dos dados do cliente, e estados simulados de sucesso, cancelamento e falha. Também verifica que a criação pelo mock não faz chamadas de rede. Os timers são controlados para manter os testes rápidos e determinísticos.
+A suíte Vitest em `test/` cobre o mock de pagamento: criação pendente para Pix e cartão, código Pix marcado como não pagável, validação do valor e dos dados do cliente, e estados simulados de sucesso, cancelamento e falha. Também verifica que a criação pelo mock não faz chamadas de rede. Os timers são controlados para manter os testes rápidos e determinísticos.
 
 Não há testes de componente ou de integração visual configurados. Não use dados reais de pagamento.
 

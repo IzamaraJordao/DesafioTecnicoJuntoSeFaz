@@ -5,8 +5,8 @@ import {
   completeDemoPayment,
   createDemoPayment,
   simulateDemoFailure,
-} from "./paymentService";
-import type { PaymentRequest } from "./payment.types";
+} from "../src/services/payment/paymentService";
+import type { PaymentRequest } from "../src/services/payment/payment.types";
 
 const pixRequest: PaymentRequest = {
   amount: 39.9,
