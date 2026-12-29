@@ -44,10 +44,15 @@ A documentação oficial está em [Juntos Se Faz Gateway API](https://www.juntos
 ```bash
 npm.cmd run build
 npm.cmd run lint
+npm.cmd test
 ```
 
-Não há suíte automatizada configurada. Não use dados reais de pagamento.
+## Testes automatizados
+
+A suíte Vitest cobre o mock de pagamento: criação pendente para Pix e cartão, código Pix marcado como não pagável, validação do valor e dos dados do cliente, e estados simulados de sucesso, cancelamento e falha. Também verifica que a criação pelo mock não faz chamadas de rede. Os timers são controlados para manter os testes rápidos e determinísticos.
+
+Não há testes de componente ou de integração visual configurados. Não use dados reais de pagamento.
 
 ## Uso de inteligência artificial
 
-GitHub Copilot foi usado como apoio para interpretar requisitos, estruturar componentes, organizar os dados, implementar validação e redigir esta documentação. O candidato deve compreender e conseguir explicar o código e os limites da integração.
+GitHub Copilot foi usado como apoio para interpretar requisitos, estruturar componentes, organizar os dados, implementar validação, criar testes unitários para o mock e redigir esta documentação. O código foi revisado por inspeção e validado com build, lint e a suíte Vitest. O candidato deve compreender e conseguir explicar o código e os limites da integração.
