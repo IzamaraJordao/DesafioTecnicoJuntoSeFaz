@@ -41,12 +41,13 @@ export function Checkout({
   const [feedback, setFeedback] = useState("");
   const [paymentResult, setPaymentResult] = useState<PaymentResult | null>(null);
   const [isUpdatingResult, setIsUpdatingResult] = useState(false);
+  const [isStartingPayment, setIsStartingPayment] = useState(false);
 
   const {
     register,
     handleSubmit,
     control,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
@@ -64,6 +65,7 @@ export function Checkout({
   const onSubmit = async (data: CheckoutFormData) => {
     setFeedback("");
     setPaymentResult(null);
+    setIsStartingPayment(true);
 
     try {
       const request = {
@@ -80,6 +82,8 @@ export function Checkout({
           ? error.message
           : "Não foi possível iniciar a demonstração. Tente novamente.",
       );
+    } finally {
+      setIsStartingPayment(false);
     }
   };
 
@@ -202,10 +206,10 @@ export function Checkout({
             <button
               className="primary-button submit-button"
               type="submit"
-              disabled={isSubmitting}
-              aria-busy={isSubmitting}
+              disabled={isStartingPayment}
+              aria-busy={isStartingPayment}
             >
-              {isSubmitting
+              {isStartingPayment
                 ? "Preparando pedido..."
                 : selectedMethod === "pix"
                   ? "Continuar com Pix"
@@ -290,7 +294,7 @@ export function Checkout({
                   <button
                     type="button"
                     aria-label={`Diminuir ${product.name}`}
-                    disabled={quantity <= 1 || isSubmitting || paymentResult?.status === "pending"}
+                    disabled={quantity <= 1 || isStartingPayment || paymentResult?.status === "pending"}
                     onClick={() => {
                       setPaymentResult(null);
                       onUpdateQuantity(product.id, quantity - 1);
@@ -302,7 +306,7 @@ export function Checkout({
                   <button
                     type="button"
                     aria-label={`Aumentar ${product.name}`}
-                    disabled={quantity >= 10 || isSubmitting || paymentResult?.status === "pending"}
+                    disabled={quantity >= 10 || isStartingPayment || paymentResult?.status === "pending"}
                     onClick={() => {
                       setPaymentResult(null);
                       onUpdateQuantity(product.id, quantity + 1);
@@ -318,7 +322,7 @@ export function Checkout({
                   className="remove-item-button"
                   type="button"
                   aria-label={`Remover ${product.name} da sacola`}
-                  disabled={isSubmitting || paymentResult?.status === "pending"}
+                  disabled={isStartingPayment || paymentResult?.status === "pending"}
                   onClick={() => {
                     setPaymentResult(null);
                     onRemoveItem(product.id);

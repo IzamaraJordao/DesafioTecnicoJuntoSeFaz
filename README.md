@@ -2,6 +2,8 @@
 
 Loja demonstrativa de cafés especiais criada para o desafio técnico de Front-end Júnior. O projeto reúne catálogo paginado, sacola e checkout responsivo com Pix e cartão em modo demonstrativo.
 
+**Acessar a loja:** [cafeafeto.netlify.app](https://cafeafeto.netlify.app/)
+
 ## Requisitos e execução
 
 - Node.js 20.19+ ou 22.12+ (ou versão superior compatível)
@@ -26,7 +28,7 @@ npm run build
 ## Funcionalidades
 
 - Catálogo de 12 cafés especiais, com seis produtos por página.
-- Adição à sacola, alteração de quantidades e remoção de produtos.
+- Adição à sacola, alteração de quantidades e remoção de produtos. A sacola permanece no navegador após recarregar a página.
 - Cálculo do total do pedido no navegador.
 - Checkout responsivo com validação de nome, e-mail e método de pagamento usando React Hook Form e Zod.
 - Seleção demonstrativa de Pix ou cartão.

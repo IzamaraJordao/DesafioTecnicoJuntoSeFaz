@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Checkout } from "./pages/Checkout";
 import { Home } from "./pages/Home";
@@ -6,10 +6,58 @@ import { Header } from "./components/Header";
 import { products, type CartItem, type Product } from "./data/product";
 import "./App.css";
 
+const cartStorageKey = "cafe-e-afeto-cart";
+
+function loadCartItems(): CartItem[] {
+  try {
+    const storedValue = window.localStorage.getItem(cartStorageKey);
+    if (!storedValue) return [];
+
+    const storedItems: unknown = JSON.parse(storedValue);
+    if (!Array.isArray(storedItems)) return [];
+
+    return storedItems.flatMap((storedItem) => {
+      if (typeof storedItem !== "object" || storedItem === null) return [];
+
+      const { productId, quantity } = storedItem as Record<string, unknown>;
+      const product = products.find((item) => item.id === productId);
+      if (
+        !product ||
+        typeof quantity !== "number" ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > 10
+      ) {
+        return [];
+      }
+
+      return [{ product, quantity }];
+    });
+  } catch {
+    return [];
+  }
+}
+
 function App() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [cartItems, setCartItems] = useState<CartItem[]>(loadCartItems);
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        cartStorageKey,
+        JSON.stringify(
+          cartItems.map(({ product, quantity }) => ({
+            productId: product.id,
+            quantity,
+          })),
+        ),
+      );
+    } catch {
+      // The cart still works for the current visit when browser storage is unavailable.
+    }
+  }, [cartItems]);
 
   const addToCart = (product: Product) => {
     setCartItems((currentItems) => {
