@@ -49,8 +49,8 @@ O mock local demonstra a experiência de checkout, sem cobrança ou aprovação 
 2. O formulário valida os dados no navegador e mostra mensagens junto aos campos quando há erros.
 3. Após um envio válido, o mock aguarda brevemente e apresenta “Pagamento iniciado”.
 4. No Pix, aparece um código fictício, marcado como simulado e não pagável.
-5. A partir daí, é possível exibir cenários locais de conclusão, cancelamento e falha. Todos são marcados como demonstração; a conclusão não significa que o pagamento foi aprovado.
-6. Falhas de validação também aparecem como erros; o formulário não pede dados de cartão, não usa credenciais e não faz chamadas de rede.
+5. Ao escolher cartão, aparece uma prévia visual: campos de demonstração atualizam o cartão e focar no CVV vira a prévia. Use apenas dados fictícios; esses campos não são validados, salvos nem enviados.
+6. Depois de iniciar, é possível exibir cenários locais de conclusão, cancelamento e falha. Todos são marcados como demonstração; a conclusão não significa que o pagamento foi aprovado. O projeto não usa credenciais nem faz chamadas de rede.
 
 ## Estrutura do projeto
 

@@ -44,8 +44,8 @@ O mock local existe somente para demonstrar a experiência de checkout e não co
 2. O formulário valida os dados no navegador; erros aparecem junto aos campos.
 3. Após o envio válido, o mock aguarda brevemente e apresenta “Pagamento iniciado”.
 4. No Pix, mostra um código fictício identificado como simulado e não pagável.
-5. A interface permite exibir cenários locais de conclusão, cancelamento e falha, todos identificados como demonstração. A conclusão não confirma que houve pagamento.
-6. Falhas de validação aparecem como erros; nenhum dado de cartão é solicitado, nenhuma credencial é embutida e nenhuma chamada de rede é feita.
+5. Ao escolher cartão, aparece uma prévia visual: campos de demonstração atualizam o cartão e focar no CVV vira a prévia. Use apenas dados fictícios; esses campos não são validados, salvos nem enviados.
+6. Depois de iniciar, a interface permite exibir cenários locais de conclusão, cancelamento e falha. Todos são identificados como demonstração; a conclusão não confirma pagamento. Falhas de validação aparecem como erros, nenhuma credencial é embutida e nenhuma chamada de rede é feita.
 
 ## Estrutura
 

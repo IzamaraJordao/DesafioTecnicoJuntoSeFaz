@@ -3,6 +3,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Minus, Plus, Trash2 } from "lucide-react";
 
+import { CardPreview } from "../components/CardPreview";
 import { formatCurrency, type CartItem } from "../data/product";
 import { checkoutSchema, type CheckoutFormData } from "../schemas/checkoutSchema";
 import {
@@ -197,10 +198,7 @@ export function Checkout({
             </fieldset>
 
             {selectedMethod === "credit_card" && (
-              <p className="payment-test-note">
-                Este fluxo é demonstrativo. Nenhum dado de cartão será solicitado ou
-                enviado.
-              </p>
+              <CardPreview />
             )}
 
             <button
