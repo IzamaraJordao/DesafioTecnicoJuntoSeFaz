@@ -6,7 +6,10 @@ import { ArrowRight, Minus, Plus, Trash2 } from "lucide-react";
 import { formatCurrency, type CartItem } from "../data/product";
 import { checkoutSchema, type CheckoutFormData } from "../schemas/checkoutSchema";
 import {
+  cancelDemoPayment,
+  completeDemoPayment,
   createDemoPayment,
+  simulateDemoFailure,
 } from "../services/payment/paymentService";
 import type { PaymentResult } from "../services/payment/payment.types";
 
@@ -19,6 +22,9 @@ interface CheckoutProps {
 
 const resultTitle: Record<PaymentResult["status"], string> = {
   pending: "Pagamento iniciado",
+  completed: "Concluído (demonstração)",
+  cancelled: "Cancelado (demonstração)",
+  failed: "Falha simulada",
 };
 
 const methodLabel = {
@@ -34,6 +40,7 @@ export function Checkout({
 }: CheckoutProps) {
   const [feedback, setFeedback] = useState("");
   const [paymentResult, setPaymentResult] = useState<PaymentResult | null>(null);
+  const [isUpdatingResult, setIsUpdatingResult] = useState(false);
 
   const {
     register,
@@ -73,6 +80,26 @@ export function Checkout({
           ? error.message
           : "Não foi possível iniciar a demonstração. Tente novamente.",
       );
+    }
+  };
+
+  const showDemoOutcome = async (status: "completed" | "cancelled" | "failed") => {
+    if (!paymentResult || paymentResult.status !== "pending" || isUpdatingResult) return;
+
+    setIsUpdatingResult(true);
+    setFeedback("");
+    try {
+      const showOutcome = {
+        completed: completeDemoPayment,
+        cancelled: cancelDemoPayment,
+        failed: simulateDemoFailure,
+      }[status];
+      const result = await showOutcome(paymentResult.id, paymentResult.method);
+      setPaymentResult(result);
+    } catch {
+      setFeedback("Não foi possível exibir este cenário. Tente novamente.");
+    } finally {
+      setIsUpdatingResult(false);
     }
   };
 
@@ -139,7 +166,11 @@ export function Checkout({
               <legend>Forma de pagamento</legend>
               <p>Escolha como prefere continuar.</p>
               <label className="payment-option">
-                <input type="radio" value="pix" {...register("paymentMethod")} />
+                <input
+                  type="radio"
+                  value="pix"
+                  {...register("paymentMethod", { onChange: () => setPaymentResult(null) })}
+                />
                 <span>
                   <strong>Pix</strong>
                   <small>Simulação de pagamento instantâneo</small>
@@ -149,7 +180,7 @@ export function Checkout({
                 <input
                   type="radio"
                   value="credit_card"
-                  {...register("paymentMethod")}
+                  {...register("paymentMethod", { onChange: () => setPaymentResult(null) })}
                 />
                 <span>
                   <strong>Cartão</strong>
@@ -206,6 +237,32 @@ export function Checkout({
                     <code>{paymentResult.pixCode}</code>
                   </div>
                 )}
+              {paymentResult.status === "pending" && (
+                <div className="payment-actions" aria-label="Cenários demonstrativos">
+                  <p>Ver outros estados da demonstração:</p>
+                  <button
+                    type="button"
+                    disabled={isUpdatingResult}
+                    onClick={() => showDemoOutcome("completed")}
+                  >
+                    {isUpdatingResult ? "Carregando..." : "Exibir conclusão demonstrativa"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isUpdatingResult}
+                    onClick={() => showDemoOutcome("cancelled")}
+                  >
+                    {isUpdatingResult ? "Carregando..." : "Simular cancelamento local"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isUpdatingResult}
+                    onClick={() => showDemoOutcome("failed")}
+                  >
+                    {isUpdatingResult ? "Carregando..." : "Exibir falha simulada"}
+                  </button>
+                </div>
+              )}
             </section>
           )}
         </section>

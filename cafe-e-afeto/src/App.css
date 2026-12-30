@@ -573,6 +573,10 @@ input[aria-invalid="true"] {
 .payment-result h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 500; }
 .payment-result > p:not(.result-kicker) { color: var(--muted); font-size: 10px; line-height: 1.6; }
 .payment-result > small { color: var(--muted); font-size: 9px; overflow-wrap: anywhere; }
+.payment-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.payment-actions p { width: 100%; margin: 0; color: var(--muted); font-size: 10px; }
+.payment-actions button { min-height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--ink); font-size: 10px; font-weight: 700; cursor: pointer; }
+.payment-actions button:disabled { opacity: 0.55; cursor: wait; }
 .pix-code-panel { margin-top: 13px; padding: 11px; display: flex; flex-direction: column; align-items: start; gap: 9px; border: 1px solid var(--line); background: #f4f8ed; }
 .pix-code-panel > span { color: #a34b37; font-size: 9px; font-weight: 700; }
 .pix-code-panel code { width: 100%; overflow-wrap: anywhere; color: var(--ink); font-size: 10px; line-height: 1.5; }

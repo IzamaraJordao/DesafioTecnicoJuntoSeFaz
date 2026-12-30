@@ -1,6 +1,6 @@
 export type PaymentMethod = "pix" | "credit_card";
 
-export type PaymentStatus = "pending";
+export type PaymentStatus = "pending" | "completed" | "cancelled" | "failed";
 export type PaymentEnvironment = "demo";
 
 export interface PaymentRequest {

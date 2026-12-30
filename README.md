@@ -47,8 +47,8 @@ O mock local demonstra a experiência de checkout, sem cobrança ou aprovação 
 2. O formulário valida os dados no navegador e mostra mensagens junto aos campos quando há erros.
 3. Após um envio válido, o mock aguarda brevemente e apresenta “Pagamento iniciado”.
 4. No Pix, aparece um código fictício, marcado como simulado e não pagável.
-5. Falhas de validação ou do fluxo aparecem como erros; não há estado de aprovação simulada.
-6. O formulário não solicita dados de cartão, não usa credenciais e não faz chamadas de rede.
+5. A partir daí, é possível exibir cenários locais de conclusão, cancelamento e falha. Todos são marcados como demonstração; a conclusão não significa que o pagamento foi aprovado.
+6. Falhas de validação também aparecem como erros; o formulário não pede dados de cartão, não usa credenciais e não faz chamadas de rede.
 
 ## Estrutura do projeto
 
@@ -71,7 +71,7 @@ cafe-e-afeto/
 
 ## Testes e limites
 
-`npm test` executa testes unitários do mock e da validação do checkout: criação local de Pix e cartão, validação de dados e ausência de chamadas de rede. Não há teste automatizado de componente/interface. O projeto não possui backend, banco de dados, API hospedada ou Swagger UI.
+`npm test` executa testes unitários do mock e da validação do checkout: criação local de Pix e cartão, cenários demonstrativos, validação de dados e ausência de chamadas de rede. Não há teste automatizado de componente/interface. O projeto não possui backend, banco de dados, API hospedada ou Swagger UI.
 
 ## Uso de inteligência artificial
 

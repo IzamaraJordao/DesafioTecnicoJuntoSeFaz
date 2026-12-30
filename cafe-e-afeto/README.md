@@ -42,8 +42,8 @@ O mock local existe somente para demonstrar a experiência de checkout e não co
 2. O formulário valida os dados no navegador; erros aparecem junto aos campos.
 3. Após o envio válido, o mock aguarda brevemente e apresenta “Pagamento iniciado”.
 4. No Pix, mostra um código fictício identificado como simulado e não pagável.
-5. Uma falha de validação ou de fluxo aparece como erro; não existe estado de aprovação simulada.
-6. Nenhum dado de cartão é solicitado, nenhuma credencial é embutida e nenhuma chamada de rede é feita.
+5. A interface permite exibir cenários locais de conclusão, cancelamento e falha, todos identificados como demonstração. A conclusão não confirma que houve pagamento.
+6. Falhas de validação aparecem como erros; nenhum dado de cartão é solicitado, nenhuma credencial é embutida e nenhuma chamada de rede é feita.
 
 ## Estrutura
 
@@ -62,7 +62,7 @@ test/                           # Testes do serviço de pagamento
 
 ## Testes e limites
 
-`npm test` executa os testes unitários do mock: criação local de Pix e cartão, validação de dados e ausência de chamadas de rede. Não há teste automatizado de componente/interface. O projeto não possui backend, banco de dados, API hospedada ou Swagger UI.
+`npm test` executa os testes unitários do mock: criação local de Pix e cartão, cenários demonstrativos, validação de dados e ausência de chamadas de rede. Não há teste automatizado de componente/interface. O projeto não possui backend, banco de dados, API hospedada ou Swagger UI.
 
 ## Uso de inteligência artificial
 

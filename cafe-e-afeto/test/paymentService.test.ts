@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createDemoPayment } from "../src/services/payment/paymentService";
-import type { PaymentRequest } from "../src/services/payment/payment.types";
+import {
+  cancelDemoPayment,
+  completeDemoPayment,
+  createDemoPayment,
+  simulateDemoFailure,
+} from "../src/services/payment/paymentService";
+import type { PaymentMethod, PaymentRequest, PaymentStatus } from "../src/services/payment/payment.types";
 
 const pixRequest: PaymentRequest = {
   amount: 39.9,
@@ -78,4 +83,25 @@ describe("payment mock", () => {
     await rejection;
   });
 
+  it.each([
+    ["completed", completeDemoPayment, "não confirma, autoriza nem realiza"],
+    ["cancelled", cancelDemoPayment, "Nenhuma cobrança foi iniciada"],
+    ["failed", simulateDemoFailure, "Nenhuma resposta veio da gateway"],
+  ] as const)("shows %s only as a local demo outcome", async (status, showOutcome, message) => {
+    vi.useFakeTimers();
+
+    const resultPromise = showOutcome("DEMO-123", "pix");
+    await finishDelay(350);
+    const result = await resultPromise;
+
+    expect(result).toMatchObject({
+      id: "DEMO-123",
+      status: status as PaymentStatus,
+      method: "pix" as PaymentMethod,
+      environment: "demo",
+      simulated: true,
+    });
+    expect(result.message).toContain(message);
+    expect(result.pixCode).toBeUndefined();
+  });
 });
